@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Apple iPhone 16",
+    "category": "Mobile",
+    "price": 999,
+    "currency": "USD",
+    "stock": 24,
+    "rating": 4.8
+  },
+  {
+    "id": 2,
+    "name": "Samsung Galaxy S25",
+    "category": "Mobile",
+    "price": 899,
+    "currency": "USD",
+    "stock": 18,
+    "rating": 4.7
+  },
+  {
+    "id": 3,
+    "name": "Dell XPS 15",
+    "category": "Laptop",
+    "price": 1599,
+    "currency": "USD",
+    "stock": 12,
+    "rating": 4.9
+  },
+  {
+    "id": 4,
+    "name": "Sony WH-1000XM5",
+    "category": "Headphones",
+    "price": 349,
+    "currency": "USD",
+    "stock": 45,
+    "rating": 4.8
+  },
+  {
+    "id": 5,
+    "name": "Apple Watch Series 10",
+    "category": "Wearables",
+    "price": 499,
+    "currency": "USD",
+    "stock": 30,
+    "rating": 4.6
+  },
+  {
+    "id": 6,
+    "name": "Amazon Kindle Paperwhite",
+    "category": "Books",
+    "price": 169,
+    "currency": "USD",
+    "stock": 22,
+    "rating": 4.8
+  },
+  {
+    "id": 7,
+    "name": "Logitech MX Master 4",
+    "category": "Accessories",
+    "price": 129,
+    "currency": "USD",
+    "stock": 52,
+    "rating": 4.7
+  },
+  {
+    "id": 8,
+    "name": "HP LaserJet Pro",
+    "category": "Printer",
+    "price": 299,
+    "currency": "USD",
+    "stock": 9,
+    "rating": 4.5
+  }
+]

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Coveo Web and Sitemap Source Lab</title>
+
+    <!-- Metadata for Coveo field mapping demonstration -->
+
+    <meta name="trainingcategory" content="crawler">
+
+    <meta name="trainingaudience" content="developer">
+
+    <meta name="trainingmodule" content="module2">
+
+    <meta name="contenttype" content="hands-on">
+
+    <meta name="difficulty" content="beginner">
+
+    <meta name="technology" content="coveo">
+
+    <meta name="author" content="Coveo Training Team">
+
+    <style>
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background-color: #f5f7fb;
+            color: #1a2433;
+        }
+
+        header {
+            background-color: #00875a;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #006644;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        code {
+            background-color: #eef2f7;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        footer {
+            background-color: #1a2433;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Coveo Web and Sitemap Source Lab</h1>
+
+    <p>
+        Learn how Coveo discovers, crawls, and indexes
+        website content.
+    </p>
+
+</header>
+
+
+<nav>
+
+    <a href="/">Home</a>
+
+    <a href="/web.html">
+        Web & Sitemap
+    </a>
+
+    <a href="/api.html">
+        API Sources
+    </a>
+
+</nav>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+        <h2>Web Source</h2>
+
+        <p>
+            A Coveo Web Source starts from one or more URLs
+            and discovers additional pages by following
+            hyperlinks.
+        </p>
+
+        <p>
+            This page is linked from the training home page,
+            allowing Coveo to discover it during a Web Source
+            crawl.
+        </p>
+
+        <h3>Web Source Concepts</h3>
+
+        <ul>
+
+            <li>Starting URLs</li>
+
+            <li>Crawling rules</li>
+
+            <li>Page depth</li>
+
+            <li>URL inclusion rules</li>
+
+            <li>URL exclusion rules</li>
+
+            <li>HTML metadata extraction</li>
+
+            <li>Content indexing</li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Sitemap Source</h2>
+
+        <p>
+            A Sitemap Source uses a sitemap file containing
+            explicit URLs that Coveo should retrieve.
+        </p>
+
+        <p>
+            Unlike a Web Source, Coveo does not need to discover
+            these pages by following hyperlinks.
+        </p>
+
+        <p>
+            The sitemap for this training environment is available
+            here:
+        </p>
+
+        <p>
+
+            <a href="/sitemap.xml">
+                View Training Sitemap
+            </a>
+
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Metadata Demonstration</h2>
+
+        <p>
+            This page contains custom HTML metadata that can
+            be extracted and mapped to Coveo fields.
+        </p>
+
+        <p>
+            Example metadata:
+        </p>
+
+        <pre>
+trainingcategory = crawler
+trainingaudience = developer
+trainingmodule = module2
+contenttype = hands-on
+difficulty = beginner
+technology = coveo
+        </pre>
+
+        <p>
+            During the lab, inspect these values using
+            Coveo Content Browser and create field mappings.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Web Source Training Scenario</h2>
+
+        <p>
+            Imagine that an organization maintains a public
+            developer documentation website.
+        </p>
+
+        <p>
+            Coveo can crawl the website and make the documentation
+            searchable without requiring the application to
+            explicitly send every document to Coveo.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Sitemap Training Scenario</h2>
+
+        <p>
+            Imagine that the same documentation website maintains
+            an XML sitemap.
+        </p>
+
+        <p>
+            Instead of discovering pages through hyperlinks,
+            Coveo can use the sitemap as the authoritative list
+            of pages that should be indexed.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Related Training</h2>
+
+        <p>
+            Continue to the API training page to learn about
+            Push and REST API sources.
+        </p>
+
+        <p>
+
+            <a href="/api.html">
+                Continue to Push and REST API Training
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    Coveo Developer Training - Module 2
+
+</footer>
+
+</body>
+
+</html>

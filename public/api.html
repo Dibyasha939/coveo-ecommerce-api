@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Coveo Push and REST API Source Lab</title>
+
+    <!-- Metadata for Coveo -->
+
+    <meta name="trainingcategory" content="api">
+
+    <meta name="trainingaudience" content="developer">
+
+    <meta name="trainingmodule" content="module2">
+
+    <meta name="contenttype" content="hands-on">
+
+    <meta name="difficulty" content="intermediate">
+
+    <meta name="technology" content="coveo">
+
+    <meta name="author" content="Coveo Training Team">
+
+    <style>
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background-color: #f5f7fb;
+            color: #1a2433;
+        }
+
+        header {
+            background-color: #6b46c1;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #553c9a;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        pre {
+            background-color: #1a2433;
+            color: #f8f8f2;
+            padding: 20px;
+            overflow-x: auto;
+            border-radius: 6px;
+        }
+
+        footer {
+            background-color: #1a2433;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>Coveo Push and REST API Source Lab</h1>
+
+    <p>
+        Programmatic content ingestion for developers
+    </p>
+
+</header>
+
+
+<nav>
+
+    <a href="/">Home</a>
+
+    <a href="/web.html">
+        Web & Sitemap
+    </a>
+
+    <a href="/api.html">
+        API Sources
+    </a>
+
+</nav>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+        <h2>Coveo Push Source</h2>
+
+        <p>
+            A Push Source allows an application to send
+            documents directly to Coveo.
+        </p>
+
+        <p>
+            The application controls when documents are
+            created, updated, or deleted.
+        </p>
+
+        <h3>Typical Architecture</h3>
+
+        <pre>
+Application
+     |
+     | JSON document
+     v
+Coveo Push API
+     |
+     v
+Push Source
+     |
+     v
+Coveo Index
+        </pre>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Example Push Document</h2>
+
+        <p>
+            During the hands-on exercise, a document similar
+            to the following can be sent to Coveo.
+        </p>
+
+        <pre>
+{
+  "title": "Coveo Push API Training",
+  "fileExtension": ".html",
+  "trainingcategory": "api",
+  "trainingaudience": "developer",
+  "trainingpriority": "promoted",
+  "data": "&lt;html&gt;&lt;body&gt;Coveo Push API Training&lt;/body&gt;&lt;/html&gt;"
+}
+        </pre>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Push Source Lifecycle</h2>
+
+        <p>
+            Push sources are useful when the source application
+            knows exactly when its content changes.
+        </p>
+
+        <ol>
+
+            <li>Create the Push Source.</li>
+
+            <li>Create the required Coveo fields.</li>
+
+            <li>Generate an API key with appropriate privileges.</li>
+
+            <li>Send a document to the Push API.</li>
+
+            <li>Verify the document in Content Browser.</li>
+
+            <li>Update the same document.</li>
+
+            <li>Delete the document.</li>
+
+        </ol>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Coveo REST API Source</h2>
+
+        <p>
+            A REST API Source allows Coveo to retrieve
+            structured content from an external REST service.
+        </p>
+
+        <h3>Typical Architecture</h3>
+
+        <pre>
+Azure App Service
+       |
+       | GET /api/products
+       v
+REST API
+       |
+       v
+Coveo REST API Source
+       |
+       v
+Coveo Index
+        </pre>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Sample Product Data</h2>
+
+        <p>
+            The Azure training API can expose product data
+            similar to the following:
+        </p>
+
+        <pre>
+[
+  {
+    "id": "P001",
+    "name": "Wireless Headphones",
+    "category": "Electronics",
+    "brand": "SoundMax",
+    "price": 2999,
+    "priority": "promoted",
+    "audience": "consumer"
+  },
+
+  {
+    "id": "P002",
+    "name": "Running Shoes",
+    "category": "Footwear",
+    "brand": "RunFast",
+    "price": 1999,
+    "priority": "standard",
+    "audience": "consumer"
+  },
+
+  {
+    "id": "P003",
+    "name": "Developer Laptop",
+    "category": "Electronics",
+    "brand": "TechPro",
+    "price": 74999,
+    "priority": "promoted",
+    "audience": "developer"
+  }
+]
+        </pre>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Metadata and Field Mapping</h2>
+
+        <p>
+            Structured API properties can be mapped to
+            Coveo fields.
+        </p>
+
+        <table border="1"
+               cellpadding="10"
+               cellspacing="0">
+
+            <tr>
+                <th>API Property</th>
+                <th>Coveo Field</th>
+            </tr>
+
+            <tr>
+                <td>id</td>
+                <td>productid</td>
+            </tr>
+
+            <tr>
+                <td>name</td>
+                <td>title</td>
+            </tr>
+
+            <tr>
+                <td>category</td>
+                <td>category</td>
+            </tr>
+
+            <tr>
+                <td>brand</td>
+                <td>brand</td>
+            </tr>
+
+            <tr>
+                <td>price</td>
+                <td>price</td>
+            </tr>
+
+            <tr>
+                <td>priority</td>
+                <td>trainingpriority</td>
+            </tr>
+
+            <tr>
+                <td>audience</td>
+                <td>trainingaudience</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Preparing for Query Pipelines</h2>
+
+        <p>
+            The metadata indexed during Module 2 can later
+            be used during Module 3.
+        </p>
+
+        <p>
+            Example advanced query:
+        </p>
+
+        <pre>
+@category=="Electronics"
+        </pre>
+
+        <p>
+            Example constant query:
+        </p>
+
+        <pre>
+@trainingaudience=="developer"
+        </pre>
+
+        <p>
+            Example promoted-content condition:
+        </p>
+
+        <pre>
+@trainingpriority=="promoted"
+        </pre>
+
+        <p>
+            This allows the same dataset to be reused for
+            filtering, ranking, and Query Pipeline exercises.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Source Comparison</h2>
+
+        <ul>
+
+            <li>
+                <strong>Web:</strong>
+                Coveo discovers content by crawling links.
+            </li>
+
+            <li>
+                <strong>Sitemap:</strong>
+                The website explicitly lists URLs for Coveo.
+            </li>
+
+            <li>
+                <strong>Push:</strong>
+                The application sends content to Coveo.
+            </li>
+
+            <li>
+                <strong>REST API:</strong>
+                Coveo retrieves structured content from an API.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+</div>
+
+
+<footer>
+
+    Coveo Developer Training - API Sources
+
+</footer>
+
+
+</body>
+
+</html>
