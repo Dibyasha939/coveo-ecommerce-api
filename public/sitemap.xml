@@ -1,26 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-    <url>
-        <loc>https://ecommerce-api-dibyasha-atbdfqarawcpesh4.westus3-01.azurewebsites.net/</loc>
-        <lastmod>2026-10-15T00:00:00Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
-    </url>
+  <url>
+    <loc>https://coveo-ecommerce-api.onrender.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
 
-    <url>
-        <loc>https://ecommerce-api-dibyasha-atbdfqarawcpesh4.westus3-01.azurewebsites.net/web.html</loc>
-        <lastmod>2026-10-15T00:00:00Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
+  <url>
+    <loc>https://coveo-ecommerce-api.onrender.com/web.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
-    <url>
-        <loc>https://ecommerce-api-dibyasha-atbdfqarawcpesh4.westus3-01.azurewebsites.net/api.html</loc>
-        <lastmod>2026-10-15T00:00:00Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
+  <url>
+    <loc>https://coveo-ecommerce-api.onrender.com/api.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
 </urlset>
